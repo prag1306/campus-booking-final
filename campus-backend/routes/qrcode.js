@@ -20,12 +20,12 @@ router.post('/booking/:bookingId/generate', authenticate, async (req, res) => {
         }
 
         // Check if QR code already exists and delete it
-        const existingQr = await prisma.qrCode.findUnique({
+        const existingQr = await prisma.qRCode.findUnique({
             where: { bookingId: booking.id },
         });
 
         if (existingQr) {
-            await prisma.qrCode.delete({ where: { id: existingQr.id } });
+            await prisma.qRCode.delete({ where: { id: existingQr.id } });
         }
 
         // Generate new QR code
