@@ -2,6 +2,18 @@
 
 A full-stack campus resource booking platform built for universities. Students, faculty, and administrators can discover, reserve, and manage campus facilities — rooms, labs, courts, and equipment — with real-time availability, recurring bookings, waitlists, QR code check-in, and an admin analytics dashboard.
 
+TEAM DETAILS- 
+Name- Baba Hackers
+Members- Abishek Raj S, Pragadish Kumar, Shishir Silveru, Banu Prakash R.
+
+PROBLEM STATEMENT-2.3: Campus Resource Booking & Utilization Dashboard
+
+LEARNINGS AND CHALLENGES-
+Our biggest challenge was getting the time parsing right for recurring bookings. The frontend sends time strings like "08:00" but the backend expected full datetime objects. We had to add parsing logic to handle both formats gracefully.
+and also Debugging which was a big headache.
+Another challenge was Prisma model naming — the 
+QRCode model maps to prisma.qRCode (capital R), not prisma.qrCode. That subtle casing issue caused the QR feature to fail silently.
+
 ## ✨ Features
 
 ### Core Booking
