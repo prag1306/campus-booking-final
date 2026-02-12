@@ -41,13 +41,29 @@ router.post('/', authenticate, async (req, res) => {
             return res.status(400).json({ error: 'End date must be after start date' });
         }
 
+        // Parse startTime/endTime — handle both full datetime strings AND time-only strings like "08:00"
+        let parsedStartTime = new Date(startTime);
+        let parsedEndTime = new Date(endTime);
+
+        // If parsing produced invalid dates, treat them as time-only strings (HH:MM)
+        if (isNaN(parsedStartTime.getTime())) {
+            const [sh, sm] = startTime.split(':').map(Number);
+            parsedStartTime = new Date(start);
+            parsedStartTime.setHours(sh, sm, 0, 0);
+        }
+        if (isNaN(parsedEndTime.getTime())) {
+            const [eh, em] = endTime.split(':').map(Number);
+            parsedEndTime = new Date(start);
+            parsedEndTime.setHours(eh, em, 0, 0);
+        }
+
         // Create recurring booking record
         const recurringBooking = await prisma.recurringBooking.create({
             data: {
                 userId,
                 resourceId: parseInt(resourceId),
-                startTime: new Date(startTime),
-                endTime: new Date(endTime),
+                startTime: parsedStartTime,
+                endTime: parsedEndTime,
                 recurrenceType,
                 recurDay: parseInt(recurDay),
                 startDate: start,

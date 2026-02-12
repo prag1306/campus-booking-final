@@ -41,10 +41,20 @@ export function RecurringBookingsManager() {
     setLoading(true);
     setMessage(null);
     try {
+      // Convert time-only strings to full datetime strings using startDate as base
+      const baseDate = formData.startDate; // e.g., '2026-02-15'
+      const fullStartTime = `${baseDate}T${formData.startTime}:00`;
+      const fullEndTime = `${baseDate}T${formData.endTime}:00`;
+
       const res = await api.post('/recurring', {
-        ...formData,
         resourceId: parseInt(formData.resourceId),
+        startTime: fullStartTime,
+        endTime: fullEndTime,
+        recurrenceType: formData.recurrenceType,
         recurDay: parseInt(formData.recurDay),
+        startDate: formData.startDate,
+        endDate: formData.endDate,
+        notes: formData.notes,
       });
       setMessage({ type: 'success', text: `Created recurring booking! Generated ${res.data.generatedBookings} individual booking(s).` });
       setFormData({ resourceId: '', startTime: '08:00', endTime: '09:00', recurrenceType: 'WEEKLY', recurDay: 1, startDate: '', endDate: '', notes: '' });

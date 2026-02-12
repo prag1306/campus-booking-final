@@ -42,8 +42,19 @@ class BookingService {
         }
 
         // Determine status
+        // Determine status
         let status = 'CONFIRMED';
-        if (resource.requiresApproval && user.role === 'student') {
+
+        // Rule 1: 'COURT' (Ground) always requires Admin approval for everyone
+        if (resource.type === 'COURT') {
+            status = 'PENDING';
+        }
+        // Rule 2: Faculty do NOT require approval for 'LAB' or 'ROOM'
+        else if (user.role === 'faculty' && (resource.type === 'LAB' || resource.type === 'ROOM')) {
+            status = 'CONFIRMED';
+        }
+        // Rule 3: Default behavior (Students, or other resource types)
+        else if (resource.requiresApproval) {
             status = 'PENDING';
         }
 
